@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="font" type="font/style" sizes="32x32" href=".https://fonts.google.com/specimen/Big+Shoulders">
+  
+  <title>Frontend Mentor | 3-column preview card component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+
+    :root{           /* color */
+      --Gold_500: hsl(31, 77%, 52%);
+      --Cyan_800: hsl(184, 100%, 22%);
+      --Green_950: hsl(179, 100%, 13%);
+      --Transparent_white_paragraphs: hsla(0, 0%, 100%, 0.75);
+      --Gray_100_background_headings_buttons: hsl(0, 0%, 95%);
+    }
+    /*---------fonts--------*/
+    @import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kumbh+Sans:wght,YOPQ@100..900,300&family=Lexend+Deca:wght@100..900&family=Outfit:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kumbh+Sans:wght,YOPQ@100..900,300&family=Lexend+Deca:wght@100..900&family=Outfit:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+/* 1. Reset & Layout Fixes */
+* {
+  box-sizing: border-box; /* Ensures padding doesn't break widths */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh; /* Centers content vertically on screen */
+  background-color: var(--Gray_100_background_headings_buttons);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr; /* Default to mobile (1 column) */
+  max-width: 900px;
+  margin: 40px 20px;
+  border-radius: 8px;
+  overflow: hidden; /* Clips the corners of the colored sections */
+}
+h1{
+   font-family: 'Big Shoulders Display', sans-serif;
+   font-weight: 700;
+   text-transform: uppercase;
+   color:var(--Gray_100_background_headings_buttons);
+   margin: 25px 0;
+   font-size: 2.5rem; }
+p {
+   color: var(--Transparent_white_paragraphs);
+   line-height: 1.6; margin-bottom: 80px; /* Space before the button */
+   font-family: 'Figtree',sans-serif;
+}
+
+/* 2. Desktop Responsiveness */
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 3. Button Active/Hover States */
+main a {
+  display: inline-block;
+  text-decoration: none;
+  background-color: var(--Gray_100_background_headings_buttons);
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: 2px solid var(--Gray_100_background_headings_buttons); /* Border for hover effect */
+  transition: 0.3s ease;
+  font-family: 'Lexend Deca', sans-serif;
+}
+
+/* Hover logic: Transparent background, white text, white border */
+main a:hover {
+  background-color: transparent;
+  color: var(--Gray_100_background_headings_buttons) !important;
+  border-color: var(--Gray_100_background_headings_buttons);
+}
+
+/* 4. Column Specific Styles */
+.col {
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.c1 a { color: var(--Gold_500); }
+.c2 a { color: var(--Cyan_800); }
+.c3 a { color: var(--Green_950); }
+
+.c1 { background: var(--Gold_500); }
+.c2 { background: var(--Cyan_800); }
+.c3 { background: var(--Green_950); }
+
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="col c1">
+      <div class="icon"><img src="/images/icon-sedans.svg" alt="no images"></div>
+      <h1> Sedans</h1>
+      <p> Choose a sedan for its affordability and excellent fuel economy. Ideal for cruising in the city 
+  or on your next road trip.</p>
+  <a href="#">Learn more</a>
+    </section>
+        <section class="col c2">
+      <div class="icon"><img src="/images/icon-suvs.svg" alt="no images"></div>
+      <h1>SUVs</h1>
+      <p>   Take an SUV for its spacious interior, power, and versatility. Perfect for your next family vacation 
+  and off-road adventures.</p>
+  <a href="#">Learn more</a>
+    </section>
+            <section class="col c3">
+      <div class="icon"><img src="/images/icon-luxury.svg" alt="no images"></div>
+      <h1>Luxury</h1>
+      <p>    Cruise in the best car brands without the bloated prices. Enjoy the enhanced comfort of a luxury 
+  rental and arrive in style.</p>
+  <a href="#">Learn more</a>
+    </section>
+  </main>  
+  <div class="attribution">
+     <a href="/index.html">BACK TO HOME PAGE</a>. 
+    Coded by <a href="#">YASHASWINI</a>.
+  </div>
+</body>
+</html>
